@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post Book</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body onload="checkLoggedInUser()">
+    <header class="site-header">
+      <h1>Welcome, <span id="logged-username">User</span></h1>
+      <div class="header-right">
+        <img id="logged-user-image" class="header-user-image" src="./assets/user-placeholder-image.jpg" alt="Profile" />
+        <button class="logout-btn" onclick="logOut()">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- adding new post section -->
+      <section class="new-post-card">
+        <h2>Add a new post</h2>
+        <form class="new-post-form" onsubmit="handleAddNewPost(event)">
+          <textarea
+            required
+            name="new-post"
+            id="new-post"
+            rows="4"
+            placeholder="What's on your mind?"
+          ></textarea>
+          <input
+            type="text"
+            placeholder="Image URL (optional)"
+            id="new-post-img-url"
+          />
+          <button type="submit">Post</button>
+        </form>
+      </section>
+
+      <!-- a single post -->
+      <section id="post-container">
+      </section>
+
+      <script src="./js/utils/calculateTimeDifference.js"></script>
+      <script src="./js/fetchData.js"></script>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div id="modal-content" class="modal-content">
+        <!-- Content will be dynamically inserted -->
+      </div>
+    </div>
+  </body>
+</html>

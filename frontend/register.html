@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post Book - Register</title>
+    <link rel="stylesheet" href="./loginPageStyle.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <h1>Welcome to Post Book</h1>
+
+    <main>
+      <h3>Create a new account</h3>
+
+      <div class="login-form">
+        <form>
+          <input
+            required
+            id="user-name"
+            type="text"
+            placeholder="Username"
+          />
+          <input
+            required
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Password"
+          />
+          <input
+            required
+            type="password"
+            name="confirm-password"
+            id="confirm-password"
+            placeholder="Confirm Password"
+          />
+          <input
+            type="text"
+            id="user-image"
+            placeholder="Profile Image URL (optional)"
+          />
+        </form>
+        <button onclick="handleRegister()">Register</button>
+      </div>
+
+      <!-- error message -->
+      <div id="register-error" class="hidden error">
+        <h3 id="error-message">An error occurred</h3>
+      </div>
+
+      <!-- success message -->
+      <div id="register-success" class="hidden success">
+        <h3>Registration successful! Redirecting to login...</h3>
+      </div>
+
+      <p class="auth-link">
+        Already have an account? <a href="/login.html">Login here</a>
+      </p>
+
+      <script src="./js/register.js"></script>
+    </main>
+  </body>
+</html>
